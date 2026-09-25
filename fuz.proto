@@ -236,3 +236,17 @@ message BookStorePage {
 message BookStorePageRequest {
     DeviceInfo deviceInfo = 1;
 }
+
+// 杂志详情页(含该杂志近期所有期号),用于补全漏掉的期号
+message MagazineIssueDetailRequest {
+    DeviceInfo deviceInfo = 1;
+    uint32 magazineIssueId = 2;
+}
+
+message MagazineIssueDetailResponse {
+    string magazineName = 2;
+    // 请求时所指定的期号
+    MagazineIssue currentIssue = 3;
+    // 该杂志最近的期号列表(含最新一期),约12条
+    repeated MagazineIssue issues = 4;
+}
